@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="driver_assistance.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

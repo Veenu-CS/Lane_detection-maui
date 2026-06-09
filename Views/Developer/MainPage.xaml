@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="driver_assistance.MainPage"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center">
+
+                <Button x:Name="PickButton"
+                    Text="1. Choose Video from Phone"
+                    Clicked="OnPickVideoClicked"
+                    HorizontalOptions="Center"
+                    WidthRequest="250"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"/>
+
+                <Label x:Name="SelectedFileLabel"
+                   Text="No video selected"
+                   FontSize="13"
+                   FontAttributes="Italic"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+                <Border StrokeThickness="2" Stroke="LightGray" HeightRequest="300" WidthRequest="300" HorizontalOptions="Center">
+                    <Image x:Name="FrameDisplay"
+                       Aspect="AspectFit"
+                       BackgroundColor="Black" />
+                </Border>
+
+                <!-- Playhead Slider Control Section -->
+                <VerticalStackLayout Spacing="5" Padding="10,0">
+                    <Slider x:Name="PlayheadSlider"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="0"
+                        DragCompleted="OnSliderValueChanged"
+                        IsEnabled="False" />
+
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label x:Name="CurrentTimeLabel" 
+                           Grid.Column="0"
+                           Text="00:00" 
+                           FontSize="12" 
+                           TextColor="DimGray"
+                           HorizontalOptions="Start"/>
+
+                        <Label x:Name="FrameCountLabel" 
+                           Grid.Column="1"
+                           Text="Frame: 0" 
+                           FontSize="12" 
+                           TextColor="#512BD4"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                        <Label x:Name="TotalTimeLabel" 
+                           Grid.Column="2"
+                           Text="00:00" 
+                           FontSize="12" 
+                           TextColor="DimGray" 
+                           HorizontalOptions="End"/>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Four Button Editing Row -->
+                <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="SpaceEvenly" AlignItems="Center">
+                    <Button x:Name="StartButton"
+                        Text="Start"
+                        Clicked="OnStartExtractionClicked"
+                        IsEnabled="False"
+                        WidthRequest="75" Margin="1"/>
+
+                    <Button x:Name="PauseButton"
+                        Text="Pause"
+                        Clicked="OnPauseClicked"
+                        IsEnabled="False"
+                        BackgroundColor="Orange"
+                        TextColor="White"
+                        WidthRequest="75" Margin="1"/>
+
+                    <Button x:Name="StopButton"
+                        Text="Stop"
+                        Clicked="OnStopClicked"
+                        IsEnabled="False"
+                        BackgroundColor="DarkRed"
+                        TextColor="White"
+                        WidthRequest="75" Margin="1"/>
+
+                    <Button x:Name="CancelButton"
+                        Text="Cancel"
+                        Clicked="OnCancelClicked"
+                        IsEnabled="False"
+                        BackgroundColor="Black"
+                        TextColor="White"
+                        WidthRequest="75" Margin="1"/>
+                </FlexLayout>
+
+                <Label x:Name="StatusLabel"
+                   Text="Ready"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="DimGray"/>
+
+                <Label x:Name="LaneCountLabel"
+                   Text="Lanes: 0"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="White"/>
+                
+                <Label x:Name="VehiclePositionLabel"
+                   Text="Vehicles Position: Unknown"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="White"/>
+                
+                 <Label x:Name="LaneTimerLabel"
+                   Text="LaneTimer: 0s"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
